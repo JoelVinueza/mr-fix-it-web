@@ -14,6 +14,10 @@ export const organization = {
   ],
 
   children: [
+    // ========================================================
+    // VENTAS Y MARKETING
+    // ========================================================
+
     {
       id: 'ventas',
       level: 'Coordinación',
@@ -34,6 +38,7 @@ export const organization = {
           id: 'aux-ventas',
           level: 'Auxiliar',
           name: 'Auxiliar de ventas y atención al cliente',
+          role: 'Ventas y atención',
           initials: 'AV',
           type: 'assistant',
 
@@ -49,6 +54,7 @@ export const organization = {
           id: 'aux-pedidos',
           level: 'Auxiliar',
           name: 'Auxiliar de pedidos y marketing',
+          role: 'Pedidos y marketing',
           initials: 'AP',
           type: 'assistant',
 
@@ -61,6 +67,10 @@ export const organization = {
         },
       ],
     },
+
+    // ========================================================
+    // TÉCNICOS
+    // ========================================================
 
     {
       id: 'tecnicos',
@@ -82,6 +92,7 @@ export const organization = {
           id: 'aux-software',
           level: 'Auxiliar',
           name: 'Auxiliar de mantenimiento de software',
+          role: 'Software',
           initials: 'AS',
           type: 'assistant',
 
@@ -97,6 +108,7 @@ export const organization = {
           id: 'aux-hardware',
           level: 'Auxiliar',
           name: 'Auxiliar de mantenimiento de hardware',
+          role: 'Hardware',
           initials: 'AH',
           type: 'assistant',
 
@@ -109,6 +121,10 @@ export const organization = {
         },
       ],
     },
+
+    // ========================================================
+    // RECURSOS HUMANOS
+    // ========================================================
 
     {
       id: 'rrhh',
@@ -130,6 +146,7 @@ export const organization = {
           id: 'aux-sst',
           level: 'Auxiliar',
           name: 'Auxiliar de salud y seguridad en el trabajo',
+          role: 'Seguridad y salud en el trabajo',
           initials: 'ST',
           type: 'assistant',
 
@@ -145,6 +162,7 @@ export const organization = {
           id: 'aux-gh',
           level: 'Auxiliar',
           name: 'Auxiliar de gestión humana',
+          role: 'Gestión humana',
           initials: 'GH',
           type: 'assistant',
 
@@ -157,6 +175,10 @@ export const organization = {
         },
       ],
     },
+
+    // ========================================================
+    // FINANZAS
+    // ========================================================
 
     {
       id: 'financiero',
@@ -178,6 +200,7 @@ export const organization = {
           id: 'aux-contable',
           level: 'Auxiliar',
           name: 'Auxiliar contable',
+          role: 'Contabilidad',
           initials: 'AC',
           type: 'assistant',
 
@@ -193,6 +216,7 @@ export const organization = {
           id: 'aux-compras',
           level: 'Auxiliar',
           name: 'Auxiliar de compras',
+          role: 'Compras',
           initials: 'CP',
           type: 'assistant',
 

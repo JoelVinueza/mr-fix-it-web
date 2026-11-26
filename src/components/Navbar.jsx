@@ -23,21 +23,25 @@ function Navbar() {
   const lastScroll = useRef(0)
 
   // ============================================
-  // NAVBAR ON SCROLL
+  // NAVBAR SCROLL BEHAVIOR
   // ============================================
 
   useEffect(() => {
     function handleScroll() {
       const current = window.scrollY
 
-      // Cambia visualmente pasada la parte superior.
+      // Cambia la apariencia al alejarnos
+      // de la parte superior.
       setScrolled(current > 24)
 
-      // Con el menú móvil abierto nunca ocultamos
-      // la navegación.
+      // Con el menú móvil abierto,
+      // el navbar siempre permanece visible.
       if (open) {
         setHidden(false)
-        lastScroll.current = current
+
+        lastScroll.current =
+          current
+
         return
       }
 
@@ -46,7 +50,8 @@ function Navbar() {
         setHidden(false)
       } else {
         const difference =
-          current - lastScroll.current
+          current -
+          lastScroll.current
 
         // Bajando.
         if (difference > 4) {
@@ -59,7 +64,8 @@ function Navbar() {
         }
       }
 
-      lastScroll.current = current
+      lastScroll.current =
+        current
     }
 
     window.addEventListener(
@@ -92,7 +98,10 @@ function Navbar() {
     const previousOverflow =
       document.body.style.overflow
 
-    document.body.style.overflow = 'hidden'
+    // Evita que el contenido del fondo
+    // se mueva mientras el menú está abierto.
+    document.body.style.overflow =
+      'hidden'
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
@@ -117,7 +126,7 @@ function Navbar() {
   }, [open])
 
   // ============================================
-  // HELPERS
+  // ACTIONS
   // ============================================
 
   function closeMenu() {
@@ -136,9 +145,18 @@ function Navbar() {
     <header
       className={[
         'navbar',
-        scrolled ? 'is-scrolled' : '',
-        hidden ? 'is-hidden' : '',
-        open ? 'is-menu-open' : '',
+
+        scrolled
+          ? 'is-scrolled'
+          : '',
+
+        hidden
+          ? 'is-hidden'
+          : '',
+
+        open
+          ? 'is-menu-open'
+          : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -147,7 +165,10 @@ function Navbar() {
         className="navbar__inner"
         aria-label="Navegación principal"
       >
-        {/* LOGO */}
+
+        {/* ====================================
+            BRAND
+            ==================================== */}
 
         <a
           className="navbar__brand"
@@ -161,22 +182,28 @@ function Navbar() {
           </span>
         </a>
 
-        {/* DESKTOP LINKS */}
+        {/* ====================================
+            DESKTOP LINKS
+            ==================================== */}
 
         <ul className="navbar__links">
-          {links.map(([label, href]) => (
-            <li key={href}>
-              <a
-                className="navbar__link"
-                href={href}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          {links.map(
+            ([label, href]) => (
+              <li key={href}>
+                <a
+                  className="navbar__link"
+                  href={href}
+                >
+                  {label}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
 
-        {/* DESKTOP CTA */}
+        {/* ====================================
+            DESKTOP CTA
+            ==================================== */}
 
         <a
           className="btn btn--primary btn--sm navbar__cta"
@@ -187,12 +214,16 @@ function Navbar() {
           <ArrowDiagonal />
         </a>
 
-        {/* MOBILE BURGER */}
+        {/* ====================================
+            MOBILE BURGER
+            ==================================== */}
 
         <button
           className={[
             'navbar__burger',
-            open ? 'is-open' : '',
+            open
+              ? 'is-open'
+              : '',
           ]
             .filter(Boolean)
             .join(' ')}
@@ -219,32 +250,52 @@ function Navbar() {
         id="menu-movil"
         className={[
           'navbar__mobile',
-          open ? 'is-open' : '',
+
+          open
+            ? 'is-open'
+            : '',
         ]
           .filter(Boolean)
           .join(' ')}
         aria-hidden={!open}
-        {...(!open ? { inert: '' } : {})}
+
+        /*
+         * React espera un booleano real.
+         * Esto evita:
+         *
+         * "Received an empty string for
+         * a boolean attribute inert"
+         */
+        inert={!open}
       >
         <div className="navbar__mobile-inner">
+
           <p className="navbar__mobile-eyebrow">
             Explora Mr. Fix-it
           </p>
 
           <ul>
             {links.map(
-              ([label, href], index) => (
+              (
+                [label, href],
+                index,
+              ) => (
                 <li
                   key={href}
                   style={{
-                    '--menu-index': index,
+                    '--menu-index':
+                      index,
                   }}
                 >
                   <a
                     href={href}
-                    onClick={closeMenu}
+                    onClick={
+                      closeMenu
+                    }
                   >
-                    <span>{label}</span>
+                    <span>
+                      {label}
+                    </span>
 
                     <ArrowDiagonal
                       size={20}
@@ -268,8 +319,8 @@ function Navbar() {
           </a>
 
           <p className="navbar__mobile-note">
-            Medellín, Colombia · Lun a sáb,
-            9:00–18:00
+            Medellín, Colombia ·
+            Lun a sáb, 9:00–18:00
           </p>
         </div>
       </div>
@@ -278,7 +329,7 @@ function Navbar() {
 }
 
 // ============================================================
-// ICONS
+// ICON BASE
 // ============================================================
 
 function Icon({
@@ -303,6 +354,10 @@ function Icon({
     </svg>
   )
 }
+
+// ============================================================
+// ICONS
+// ============================================================
 
 function ArrowDiagonal({
   size = 16,
