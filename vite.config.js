@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/mr-fix-it/',
+  base: '/mr-fix-it-web/',
   plugins: [react()],
 })
