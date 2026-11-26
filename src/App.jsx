@@ -12,6 +12,7 @@ import Manuals from './components/Manuals.jsx'
 import FishCulture from './components/FishCulture.jsx'
 import Intelligences from './components/Intelligences.jsx'
 import Evaluation270 from './components/Evaluation270.jsx'
+import Footer from './components/Footer.jsx'
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
         <Intelligences />
         <Evaluation270 />
       </main>
+      <Footer />
     </div>
   )
 }
