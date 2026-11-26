@@ -1,4 +1,7 @@
+import useHeroInteractions from '../hooks/useHeroInteractions.js'
+
 function Hero() {
+    useHeroInteractions()
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero__noise" aria-hidden="true" />

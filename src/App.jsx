@@ -13,10 +13,13 @@ import FishCulture from './components/FishCulture.jsx'
 import Intelligences from './components/Intelligences.jsx'
 import Evaluation270 from './components/Evaluation270.jsx'
 import Footer from './components/Footer.jsx'
+import RevealObserver from './components/RevealObserver.jsx'
+
 
 function App() {
   return (
     <div className="site">
+      <RevealObserver />
       <a className="skip-link" href="#contenido">
         Saltar al contenido principal
       </a>
