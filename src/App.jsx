@@ -1,0 +1,44 @@
+import Navbar from './components/Navbar.jsx'
+import Hero from './components/Hero.jsx'
+import Metrics from './components/Metrics.jsx'
+import About from './components/About.jsx'
+import MissionVision from './components/MissionVision.jsx'
+import Values from './components/Values.jsx'
+import Strategies from './components/Strategies.jsx'
+import Organization from './components/Organization.jsx'
+import HumanResources from './components/HumanResources.jsx'
+import Induction from './components/Induction.jsx'
+import Manuals from './components/Manuals.jsx'
+import FishCulture from './components/FishCulture.jsx'
+import Intelligences from './components/Intelligences.jsx'
+import Evaluation270 from './components/Evaluation270.jsx'
+
+function App() {
+  return (
+    <div className="site">
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido principal
+      </a>
+
+      <Navbar />
+
+      <main id="contenido">
+        <Hero />
+        <Metrics />
+        <About />
+        <MissionVision />
+        <Values />
+        <Strategies />
+        <Organization />
+        <HumanResources />
+        <Induction />
+        <Manuals />
+        <FishCulture />
+        <Intelligences />
+        <Evaluation270 />
+      </main>
+    </div>
+  )
+}
+
+export default App
