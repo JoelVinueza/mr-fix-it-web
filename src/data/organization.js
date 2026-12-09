@@ -1,7 +1,7 @@
 export const organization = {
   id: 'arturo',
   level: 'Dirección',
-  name: 'Arturo Angulo',
+  name: 'Director general',
   role: 'Director general',
   initials: 'AA',
   type: 'director',

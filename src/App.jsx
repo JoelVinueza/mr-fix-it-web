@@ -14,6 +14,8 @@ import Intelligences from './components/Intelligences.jsx'
 import Evaluation270 from './components/Evaluation270.jsx'
 import Footer from './components/Footer.jsx'
 import RevealObserver from './components/RevealObserver.jsx'
+import SpecificInduction from './components/SpecificInduction.jsx'
+
 
 
 function App() {
@@ -27,19 +29,27 @@ function App() {
       <Navbar />
 
       <main id="contenido">
+        
+        {/*
         <Hero />
         <Metrics />
         <About />
+        <Strategies />
+        
+        */}
         <MissionVision />
         <Values />
-        <Strategies />
-        <Organization />
         <HumanResources />
+        <Organization />
         <Induction />
+        <SpecificInduction />
         <Manuals />
+        
+        <Evaluation270 />
+        
+        
         <FishCulture />
         <Intelligences />
-        <Evaluation270 />
       </main>
       <Footer />
     </div>

@@ -141,7 +141,7 @@ export const manuals = [
     id: 'finance',
     type: 'finance',
     badge: 'Presentación institucional',
-    title: 'Finanzas y control',
+    title: 'Recorrido por la Empresa',
     subtitle:
       'Presentación de las áreas que sostienen la operación de Mr. Fix-it.',
 

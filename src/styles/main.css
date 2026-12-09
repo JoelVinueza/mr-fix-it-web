@@ -8512,3 +8512,232 @@ kbd {
         content: ""
     }
 }
+/* ============================================
+   INDUCTION — UNIFIED MODULE
+   ============================================ */
+
+.induction__module-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 72px;
+
+  padding: 14px 18px;
+
+  background:
+    linear-gradient(
+      105deg,
+      #09090b,
+      #0c121a
+    );
+
+  color: #fff;
+}
+
+
+/* ============================================
+   ACTION GROUP
+   ============================================ */
+
+.induction__module-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+
+/* ============================================
+   EVALUATION LINK
+   ============================================ */
+
+.induction__evaluation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 12px;
+
+  border-radius: 9px;
+
+  color:
+    rgba(255, 255, 255, 0.72);
+
+  text-decoration: none;
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.induction__evaluation-link:hover {
+  color: #fff;
+
+  background:
+    rgba(229, 32, 46, 0.12);
+}
+
+.induction__evaluation-link:hover
+.icon:last-of-type {
+  transform:
+    translate(1px, -1px);
+}
+
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+
+.induction__module-divider {
+  width: 1px;
+  height: 28px;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+}
+
+
+/* ============================================
+   DOCUMENT TOGGLE
+   ============================================ */
+
+.induction__document-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 8px;
+
+  border: 0;
+
+  color: #ffffff;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.induction__document-toggle:hover {
+  color: #e5202e;
+}
+
+.induction__document-toggle svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+
+/* ============================================
+   COLLAPSIBLE DOCUMENT
+   ============================================ */
+
+.induction__collapse {
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows 420ms cubic-bezier(.2,.8,.2,1),
+    opacity 250ms ease;
+}
+
+.induction__collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.induction__collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ============================================
+   DOCUMENT ACTIONS
+   ============================================ */
+
+.induction__document-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 18px 22px;
+
+  border-top:
+    1px solid
+    rgba(17, 17, 17, 0.08);
+}
+
+.induction__document-actions p {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.induction__document-actions small {
+  color: #74777e;
+}
+
+
+/* ============================================
+   MOBILE
+   ============================================ */
+
+@media (max-width: 760px) {
+  .induction__module-bar {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 16px 18px;
+  }
+
+  .induction__module-actions {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .induction__evaluation-link {
+    padding-left: 0;
+  }
+
+  .induction__module-divider {
+    margin-left: auto;
+  }
+
+  .induction__document-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .induction__module-actions {
+    gap: 8px;
+  }
+
+  .induction__evaluation-link span:not(.visually-hidden) {
+    display: none;
+  }
+
+  .induction__module-divider {
+    display: none;
+  }
+
+  .induction__document-toggle {
+    margin-left: auto;
+  }
+}
