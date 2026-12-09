@@ -15,7 +15,9 @@ import Evaluation270 from './components/Evaluation270.jsx'
 import Footer from './components/Footer.jsx'
 import RevealObserver from './components/RevealObserver.jsx'
 import SpecificInduction from './components/SpecificInduction.jsx'
-
+import FormationPlan from './components/FormationPlan.jsx'
+import UniformDelivery from './components/UniformDelivery.jsx'
+import WellnessPlan from './components/WellnessPlan.jsx'
 
 
 function App() {
@@ -35,21 +37,21 @@ function App() {
         <Metrics />
         <About />
         <Strategies />
-        
+        <HumanResources />
+        <Intelligences />
         */}
         <MissionVision />
         <Values />
-        <HumanResources />
+        <FishCulture />
         <Organization />
         <Induction />
         <SpecificInduction />
         <Manuals />
-        
+        <UniformDelivery />
+        <WellnessPlan />
         <Evaluation270 />
+        <FormationPlan />
         
-        
-        <FishCulture />
-        <Intelligences />
       </main>
       <Footer />
     </div>

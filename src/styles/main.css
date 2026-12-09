@@ -8741,3 +8741,673 @@ kbd {
     margin-left: auto;
   }
 }
+
+/* Menú Documentos: añadir al final de src/styles/main.css */
+.navbar__dropdown { position: relative; }
+.navbar__dropdown-trigger { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+.navbar__dropdown-menu { position: absolute; top: calc(100% + 16px); right: -18px; width: min(310px, 90vw); max-height: min(65vh, 430px); overflow-y: auto; padding: 9px; background: #101115; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; box-shadow: 0 22px 60px rgba(0,0,0,.3); z-index: 100; opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease; }
+.navbar__dropdown-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+.navbar__dropdown-menu a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 8px; color: rgba(255,255,255,.85); text-decoration: none; font-size: .8rem; font-weight: 600; }
+.navbar__dropdown-menu a:hover, .navbar__dropdown-menu a:focus-visible { background: rgba(229,32,46,.16); color: #fff; }
+.navbar__dropdown-trigger:focus-visible, .navbar__dropdown-menu a:focus-visible { outline: 2px solid #e5202e; outline-offset: 3px; }
+.navbar__mobile-section-title { margin-top: 22px; }
+.navbar__mobile { overflow-y: auto; max-height: calc(100dvh - 64px); }
+@media (prefers-reduced-motion: reduce) { .navbar__dropdown-menu { transition: none; } }
+
+/* ============================================================
+   MR. FIX-IT | TEMAS ALTERNADOS DE SECCIONES
+   Secuencia: oscuro / claro / oscuro / claro...
+   Los estilos originales de componentes y sus interacciones
+   se mantienen; estas reglas solo ajustan superficies y contraste.
+   ============================================================ */
+
+:root {
+  --section-dark-bg: #0a0a0b;
+  --section-dark-surface: #16181d;
+  --section-light-bg: #f5f6f8;
+  --section-light-surface: #ffffff;
+  --section-dark-text: #f7f8fa;
+  --section-light-text: #16181d;
+  --section-muted-dark: #b9bec8;
+  --section-muted-light: #606671;
+}
+
+/* Orden real de los módulos activos en App.jsx. */
+main > #mision-vision,
+main > #cultura,
+main > #induccion,
+main > #manuales,
+main > #plan-bienestar,
+main > #plan-formacion {
+  background-color: var(--section-dark-bg);
+  color: var(--section-dark-text);
+}
+
+main > #valores,
+main > #organigrama,
+main > #induccion-especifica,
+main > #entrega-dotacion,
+main > #evaluacion {
+  background-color: var(--section-light-bg);
+  color: var(--section-light-text);
+}
+
+/* Los títulos deben tener contraste aunque el componente React
+   conserve section-heading--dark o section-heading--light. */
+main > :is(#mision-vision, #cultura, #induccion, #manuales, #plan-bienestar, #plan-formacion)
+  :is(.section-title, .section-heading .section-title) {
+  color: var(--section-dark-text);
+}
+
+main > :is(#mision-vision, #cultura, #induccion, #manuales, #plan-bienestar, #plan-formacion)
+  :is(.section-copy, .section-heading .section-copy) {
+  color: var(--section-muted-dark);
+}
+
+main > :is(#valores, #organigrama, #induccion-especifica, #entrega-dotacion, #evaluacion)
+  :is(.section-title, .section-heading .section-title) {
+  color: var(--section-light-text);
+}
+
+main > :is(#valores, #organigrama, #induccion-especifica, #entrega-dotacion, #evaluacion)
+  :is(.section-copy, .section-heading .section-copy) {
+  color: var(--section-muted-light);
+}
+
+main > :is(#mision-vision, #cultura, #induccion, #manuales, #plan-bienestar, #plan-formacion)
+  .eyebrow {
+  color: #f5a7ad;
+}
+
+main > :is(#valores, #organigrama, #induccion-especifica, #entrega-dotacion, #evaluacion)
+  .eyebrow {
+  color: #bd2030;
+}
+
+/* ============================================
+   MISSION & VISION - BALANCED CARDS
+   ============================================ */
+
+/* MISIÓN */
+
+#mision-vision .purpose-card--mission {
+  background:
+    linear-gradient(
+      145deg,
+      #292D36 0%,
+      #22262F 65%,
+      #252B36 100%
+    );
+
+  color: #ffffff;
+
+  border: 1px solid #414754;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+/* ============================================
+   VISIÓN - SOFT BLUE-GRAY CARD
+   ============================================ */
+
+#mision-vision .purpose-card--vision {
+  background:
+    linear-gradient(
+      145deg,
+      #C9D2DD 0%,
+      #BCC8D5 60%,
+      #B3C2D2 100%
+    );
+
+  color: #171C25;
+
+  border: 1px solid #A5B4C5;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.12);
+}
+#mision-vision .purpose-card--vision .purpose-card__text {
+  color: #252D39;
+}
+
+/* ============================================
+   VALUES - SUBTLE CARD BORDERS
+   ============================================ */
+
+#valores .value-card {
+  background: #ffffff;
+  border: 1px solid #d9dee6;
+  border-radius: 24px;
+  color: #16181d;
+
+  box-shadow:
+    0 8px 24px rgba(18, 28, 45, 0.045),
+    0 1px 3px rgba(18, 28, 45, 0.025);
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+#valores .value-card:hover {
+  transform: translateY(-5px);
+
+  background: #ffffff;
+  border-color: rgba(229, 32, 46, 0.24);
+
+  box-shadow:
+    0 16px 36px rgba(18, 28, 45, 0.08),
+    0 0 0 1px rgba(229, 32, 46, 0.035);
+}
+
+#valores .value-card__icon {
+  background: #fff1f2;
+  border-color: #f2d9dd;
+  color: #c71e2b;
+}
+
+#valores .value-card__number {
+  color: #777f8b;
+}
+
+#valores .value-card h3 {
+  color: #17191e;
+}
+
+#valores .value-card p,
+#valores .values__quote p {
+  color: #535b68;
+}
+
+#valores .values__quote {
+  border-color: #dce0e7;
+  background: #ffffff;
+  color: #17191e;
+}
+
+/* Organigrama: los nodos mantienen sus colores internos; el
+   fondo general y las etiquetas auxiliares pasan a claro. */
+/* ============================================
+   ORGANIZATION - LIGHT THEME
+   ============================================ */
+
+#organigrama {
+  background: #edf2f8;
+  color: #171b24;
+}
+
+/* ============================================
+   TOOLBAR
+   ============================================ */
+
+#organigrama .org__toolbar {
+  color: #252b36;
+}
+
+#organigrama .org__count {
+  background: #ffffff;
+  color: #4b5563;
+
+  border: 1px solid #d7dee8;
+}
+
+#organigrama .org__count--accent {
+  background: #fff0f2;
+  color: #c71e2b;
+
+  border-color: #f2cdd3;
+}
+
+#organigrama .org__toolbar-actions .btn {
+  background: #ffffff;
+  color: #252b36;
+
+  border: 1px solid #d7dee8;
+
+  box-shadow:
+    0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+#organigrama .org__toolbar-actions .btn:hover:not(:disabled) {
+  border-color: #aab8ca;
+  background: #f9fbfd;
+}
+
+/* ============================================
+   DIRECTOR
+   ============================================ */
+
+#organigrama .org-node--director {
+  background:
+    linear-gradient(
+      145deg,
+      #fff4f5,
+      #ffe9ed
+    );
+
+  color: #171b24;
+
+  border: 1px solid #e89aa5;
+
+  box-shadow:
+    0 10px 25px rgba(120, 30, 45, 0.09);
+}
+
+/* ============================================
+   COORDINATORS
+   ============================================ */
+
+#organigrama .org-node--coordinator {
+  background:
+    linear-gradient(
+      145deg,
+      #e5f0ff,
+      #dceaff
+    );
+
+  color: #18263b;
+
+  border: 1px solid #b9d3f3;
+
+  box-shadow:
+    0 7px 20px rgba(40, 90, 160, 0.07);
+}
+
+/* ============================================
+   ASSISTANTS
+   ============================================ */
+
+#organigrama .org-node--assistant {
+  background: #ffffff;
+  color: #252b36;
+
+  border: 1px solid #d7dee8;
+
+  box-shadow:
+    0 5px 16px rgba(15, 23, 42, 0.045);
+}
+
+/* ============================================
+   NODE TEXT
+   ============================================ */
+
+#organigrama .org-node__content strong {
+  color: #171b24;
+}
+
+#organigrama .org-node__level {
+  color: #66768c;
+}
+
+#organigrama .org-node__role {
+  color: #687384;
+}
+
+#organigrama .org-node--director .org-node__level {
+  color: #b52638;
+}
+
+#organigrama .org-node--coordinator .org-node__level {
+  color: #2769b4;
+}
+
+/* ============================================
+   AVATARS
+   ============================================ */
+
+#organigrama .org-avatar--director {
+  background: #ffe1e6;
+  color: #c71e2b;
+
+  border: 1px solid #efb6bf;
+}
+
+#organigrama .org-avatar--coordinator {
+  background: #d3e7ff;
+  color: #2468b4;
+
+  border: 1px solid #b6d5f5;
+}
+
+#organigrama .org-avatar--assistant {
+  background: #edf1f6;
+  color: #5c6878;
+
+  border: 1px solid #dce2e9;
+}
+
+/* ============================================
+   DETAIL PANEL
+   ============================================ */
+
+#organigrama .org-detail {
+  background: #ffffff;
+  color: #171b24;
+
+  border: 1px solid #d8e0ea;
+
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.055);
+}
+
+#organigrama .org-detail h3 {
+  color: #171b24;
+}
+
+#organigrama .org-detail__eyebrow {
+  color: #b52638;
+}
+
+#organigrama .org-detail__role,
+#organigrama .org-detail__hint {
+  color: #697586;
+}
+
+#organigrama .org-detail__functions li {
+  color: #374151;
+}
+
+#organigrama .org-detail__check {
+  background: #e8f2ff;
+  color: #2474c9;
+}
+
+/* ============================================
+   HELP TEXT
+   ============================================ */
+
+#organigrama .org__help {
+  color: #606d7d;
+}
+
+/* ============================================
+   HOVER
+   ============================================ */
+
+#organigrama .org-node:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+#organigrama .org-node.is-selected {
+  border-color: #e5202e;
+
+  box-shadow:
+    0 0 0 2px rgba(229, 32, 46, 0.10),
+    0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+/* Los módulos documentales usan una barra negra compartida,
+   pero sus áreas exteriores alternan claro y oscuro. */
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__module-bar {
+  background: linear-gradient(110deg, #101115, #151b24);
+  color: #ffffff;
+}
+
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__reader-title :is(strong, small),
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__document-toggle,
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__evaluation-link {
+  color: #ffffff;
+}
+
+:is(#induccion, #plan-bienestar, #plan-formacion) .induction__meta span {
+  color: #e5e9f0;
+  background: #1b2029;
+  border-color: #353b46;
+}
+
+:is(#induccion-especifica, #entrega-dotacion) .induction__meta span {
+  color: #333b47;
+  background: #ffffff;
+  border-color: #e0e4eb;
+}
+
+/* PDF y acciones siempre legibles en un panel claro. */
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__collapse-inner {
+  background: #ffffff;
+  color: #20242b;
+}
+
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__document-actions {
+  color: #20242b;
+}
+
+:is(#induccion, #induccion-especifica, #entrega-dotacion, #plan-bienestar, #plan-formacion)
+  .induction__reader-foot {
+  color: #444b56;
+}
+
+/* ============================================
+   MANUALS - BALANCED CARD COLORS
+   ============================================ */
+
+/* CÓDIGO DE VESTIMENTA */
+
+#manuales .manual-card--dress {
+  background:
+    linear-gradient(
+      145deg,
+      #CDD6E0 0%,
+      #C4CFDB 65%,
+      #BAC8D6 100%
+    );
+
+  color: #171C25;
+
+  border: 1px solid #A9B8C9;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.14);
+}
+
+/* RECORRIDO POR LA EMPRESA */
+
+#manuales .manual-card--finance {
+  background:
+    linear-gradient(
+      145deg,
+      #C2CEDB 0%,
+      #B8C6D5 65%,
+      #AFBFD0 100%
+    );
+
+  color: #171C25;
+
+  border: 1px solid #9EAFBF;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.14);
+}
+
+/* ============================================
+   MANUALS - TEXT CONTRAST
+   ============================================ */
+
+#manuales .manual-card h3 {
+  color: #171C25;
+}
+
+#manuales .manual-card__subtitle {
+  color: #414B59;
+}
+
+#manuales .manual-card__tags li {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(100, 115, 135, 0.25);
+  color: #414B59;
+}
+
+#manuales .manual-card__pages,
+#manuales .manual-card__source {
+  color: #535F70;
+}
+
+#manuales .manual-details {
+  border-color: rgba(65, 75, 89, 0.20);
+}
+
+#manuales .manual-details summary {
+  color: #252D39;
+}
+
+
+#manuales .manual-card__subtitle,
+#manuales .manual-section__copy {
+  color: #545d69;
+}
+
+/* Evaluación: conservar formularios blancos y sus errores rojos. */
+#evaluacion .wizard,
+#evaluacion .evaluation__shell {
+  color: #1b1f26;
+}
+
+/* Evitar que las nuevas reglas anulen los estados de validación. */
+#evaluacion :is(input, textarea, select)[aria-invalid="true"] {
+  border-color: #e5202e;
+}
+
+@media (max-width: 760px) {
+  #valores .value-card {
+    box-shadow: 0 8px 20px rgba(12, 19, 33, 0.05);
+  }
+}
+
+
+/* ============================================
+   ORGANIZATION - CARD VISIBILITY
+   ============================================ */
+
+/* Fondo del área del organigrama */
+
+#organigrama .org__chart-shell {
+  background: rgba(255, 255, 255, 0.35);
+
+  border: 1px solid #cbd5e1;
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.045);
+}
+
+/* ============================================
+   DIRECTOR
+   ============================================ */
+
+#organigrama .org-node--director {
+  background: #fff0f2;
+
+  border: 1.5px solid #e77f8c;
+
+  box-shadow:
+    0 8px 22px rgba(150, 35, 55, 0.12);
+}
+
+/* ============================================
+   COORDINATORS
+   ============================================ */
+
+#organigrama .org-node--coordinator {
+  background: #d6e7fc;
+
+  border: 1.5px solid #8fb8eb;
+
+  box-shadow:
+    0 8px 20px rgba(45, 95, 165, 0.10);
+}
+
+/* ============================================
+   ASSISTANTS
+   ============================================ */
+
+#organigrama .org-node--assistant {
+  background: #ffffff;
+
+  border: 1.5px solid #b9c8da;
+
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.075);
+}
+
+/* ============================================
+   EXPAND / COLLAPSE BUTTON
+   ============================================ */
+
+#organigrama .org-node__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #8fb8eb;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #245b9e;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+#organigrama .org-node__toggle svg {
+  width: 16px;
+  height: 16px;
+
+  color: #245b9e;
+  stroke: currentColor;
+
+  opacity: 1;
+}
+
+/* Estado contraído */
+
+#organigrama .org-node__toggle.is-collapsed {
+  background: #e8f2ff;
+  border-color: #6da3e4;
+}
+
+/* Hover */
+
+#organigrama .org-node--coordinator:hover
+.org-node__toggle {
+  background: #245b9e;
+  border-color: #245b9e;
+  color: #ffffff;
+}
+
+#organigrama .org-node--coordinator:hover
+.org-node__toggle svg {
+  color: #ffffff;
+}
+
+/* ============================================
+   SELECTED NODE
+   ============================================ */
+
+#organigrama .org-node.is-selected {
+  border-color: #e5202e;
+
+  box-shadow:
+    0 0 0 2px rgba(229, 32, 46, 0.12),
+    0 10px 26px rgba(15, 23, 42, 0.10);
+}
