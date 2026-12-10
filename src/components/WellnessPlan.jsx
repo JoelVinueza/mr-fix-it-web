@@ -210,7 +210,7 @@ function WellnessPlan() {
 
                 <div className="induction__frame">
                   <iframe
-                    src={`${pdfUrl}#view=FitH`}
+                    src={`${pdfUrl}?v=2#view=FitH`}
                     title="Plan Integral de Bienestar de Mr. Fix-it"
                     loading="lazy"
                   />
