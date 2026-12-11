@@ -97,6 +97,24 @@ function WellnessPlan() {
             </a>
           </div>
         </div>
+        {/* ============================================
+    WELLNESS PLAN - IMAGE BANNER
+    ============================================ */}
+
+<div
+  className="reveal wellness-plan__banner"
+  style={{ '--reveal-delay': '160ms' }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/plan-bienestar-banner.webp`}
+    alt="Actividad grupal de estiramiento durante una pausa de bienestar laboral"
+    width="1536"
+    height="480"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+        
 
         {/* =====================================
             MÓDULO DEL DOCUMENTO

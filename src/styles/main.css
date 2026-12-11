@@ -9872,3 +9872,49 @@ main > :is(#valores, #organigrama, #induccion-especifica, #entrega-dotacion, #ev
     opacity: 0.2;
   }
 }
+
+/* ============================================
+   WELLNESS PLAN - IMAGE BANNER
+   ============================================ */
+
+#plan-bienestar .wellness-plan__banner {
+  position: relative;
+
+  width: 100%;
+  margin: 24px 0 28px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  background: #1b2028;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+/* ============================================
+   BANNER IMAGE
+   ============================================ */
+
+#plan-bienestar .wellness-plan__banner img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  #plan-bienestar .wellness-plan__banner {
+    margin: 20px 0 24px;
+
+    border-radius: 16px;
+  }
+}
