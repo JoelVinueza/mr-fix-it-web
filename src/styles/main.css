@@ -9411,3 +9411,464 @@ main > :is(#valores, #organigrama, #induccion-especifica, #entrega-dotacion, #ev
     0 0 0 2px rgba(229, 32, 46, 0.12),
     0 10px 26px rgba(15, 23, 42, 0.10);
 }
+
+/* ============================================
+   MISSION & VISION - IMAGE BANNER
+   ============================================ */
+
+.mission-vision__banner {
+  position: relative;
+
+  width: 100%;
+  margin: 24px 0 28px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  background: #1b2028;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.mission-vision__banner img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .mission-vision__banner {
+    margin: 26px 0 32px;
+    border-radius: 16px;
+  }
+}
+
+/* ============================================
+   INDUCTION - IMAGE BANNER
+   ============================================ */
+
+#induccion .induction__banner {
+  position: relative;
+
+  width: 100%;
+  margin: 24px 0 28px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  background: #1b2028;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+#induccion .induction__banner img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  #induccion .induction__banner {
+    margin: 20px 0 24px;
+    border-radius: 16px;
+  }
+}
+
+/* ============================================
+   FORMATION PLAN - IMAGE BANNER
+   ============================================ */
+
+#plan-formacion .formation-plan__banner {
+  position: relative;
+
+  width: 100%;
+  margin: 24px 0 28px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  background: #1b2028;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+#plan-formacion .formation-plan__banner img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  #plan-formacion .formation-plan__banner {
+    margin: 20px 0 24px;
+    border-radius: 16px;
+  }
+}
+
+/* ============================================
+   VALORES - BACKGROUND IMAGE
+   ============================================ */
+
+#valores {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#valores::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 650px;
+
+  background-image: url("/mr-fix-it-web/images/valores.webp");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  opacity: 0.42;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   ORGANIGRAMA - BACKGROUND IMAGE
+   ============================================ */
+
+#organigrama {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#organigrama::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 650px;
+
+  background-image: url("/mr-fix-it-web/images/organigrama.webp");
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+
+  opacity: 0.38;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+  #valores::before,
+  #organigrama::before {
+    width: 100%;
+    height: 350px;
+    opacity: 0.2;
+  }
+}
+
+/* ============================================
+   MANUALS - PANORAMIC IMAGE BANNER
+   ============================================ */
+
+#manuales .manuals__banner {
+  position: relative;
+
+  width: 100%;
+  margin: 24px 0 28px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  background: #1b2028;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+#manuales .manuals__banner img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: cover;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  #manuales .manuals__banner {
+    margin: 20px 0 24px;
+    border-radius: 16px;
+  }
+}
+
+/* ============================================
+   MR. FIX-IT - ADDITIONAL BACKGROUND IMAGES
+   ============================================ */
+
+/* Configuración compartida */
+
+#induccion-especifica,
+#entrega-dotacion,
+#plan-bienestar,
+#evaluacion {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ============================================
+   INDUCCIÓN ESPECÍFICA - RIGHT
+   ============================================ */
+
+#induccion-especifica::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 650px;
+
+  background-image:
+    url("/mr-fix-it-web/images/induccion-especifica.webp");
+
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  opacity: 0.4;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   ENTREGA DE DOTACIÓN - LEFT
+   ============================================ */
+
+#entrega-dotacion::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 650px;
+
+  background-image:
+    url("/mr-fix-it-web/images/entrega-dotacion.webp");
+
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+
+  opacity: 0.4;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to right,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   PLAN INTEGRAL DE BIENESTAR - RIGHT
+   ============================================ */
+
+#plan-bienestar::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 650px;
+
+  background-image:
+    url("/mr-fix-it-web/images/plan-bienestar.webp");
+
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  opacity: 0.4;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   EVALUACIÓN 270° - RIGHT
+   ============================================ */
+
+#evaluacion::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+
+  width: 65%;
+  height: 520px;
+
+  background-image:
+    url("/mr-fix-it-web/images/evaluacion-270.webp");
+
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  opacity: 0.3;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      to left,
+      #000 0%,
+      rgba(0, 0, 0, 0.7) 35%,
+      transparent 100%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  #induccion-especifica::before,
+  #entrega-dotacion::before,
+  #plan-bienestar::before,
+  #evaluacion::before {
+    width: 100%;
+    height: 350px;
+    opacity: 0.2;
+  }
+}

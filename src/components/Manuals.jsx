@@ -38,6 +38,23 @@ function Manuals() {
             leer el resumen aquí o abrir la versión original en Canva.
           </p>
         </div>
+        {/* ============================================
+    MANUALS - IMAGE BANNER
+    ============================================ */}
+
+<div
+  className="reveal manuals__banner"
+  style={{ '--reveal-delay': '160ms' }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/codigo-vestimenta.webp`}
+    alt="Imagen ilustrativa de vestimenta laboral con camiseta tipo polo, pantalón y calzado cerrado"
+    width="1536"
+    height="342"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
 
         <div className="manuals__grid">
           {manuals.map((manual, index) => (

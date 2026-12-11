@@ -42,6 +42,24 @@ function MissionVision() {
           </p>
         </div>
 
+        {/* ============================================
+    MISSION & VISION - BANNER
+    ============================================ */}
+
+<div
+  className="reveal mission-vision__banner"
+  style={{ '--reveal-delay': '160ms' }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/mision-vision.webp`}
+    alt="Reparación de un celular utilizando herramientas de precisión"
+    width="1536"
+    height="341"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
         <div className="mission-vision__grid">
 
           {/* MISIÓN */}

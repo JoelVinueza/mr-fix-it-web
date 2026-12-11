@@ -80,6 +80,24 @@ function FormationPlan() {
           </div>
         </div>
 
+        {/* ============================================
+    FORMATION PLAN - IMAGE BANNER
+    ============================================ */}
+
+<div
+  className="reveal formation-plan__banner"
+  style={{ '--reveal-delay': '160ms' }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/formacion.webp`}
+    alt="Ilustración de una capacitación práctica sobre reparación de dispositivos móviles"
+    width="1536"
+    height="342"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
         {/* MÓDULO DESPLEGABLE */}
 
         <div className="reveal induction__reader">

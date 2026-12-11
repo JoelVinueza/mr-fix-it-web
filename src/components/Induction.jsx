@@ -87,6 +87,24 @@ function Induction() {
           </div>
         </div>
 
+        {/* ============================================
+    INDUCTION - IMAGE BANNER
+    ============================================ */}
+
+<div
+  className="reveal induction__banner"
+  style={{ '--reveal-delay': '160ms' }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/induccion.webp`}
+    alt="Ilustración de un taller tecnológico con estaciones de reparación y herramientas organizadas"
+    width="1536"
+    height="341"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
         {/* =====================================
             DOCUMENT MODULE
             ===================================== */}
